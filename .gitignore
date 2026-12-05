@@ -1,3 +1,11 @@
 el-get
 elpa
 auto-save-list
+.cask/
+.dap-breakpoints
+.lsp-session-v1
+eln-cache/
+eshell/
+tramp
+transient/
+url/
