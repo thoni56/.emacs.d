@@ -31,6 +31,9 @@
 (use-package adoc-mode :ensure t :defer t)
 (use-package cmake-mode :ensure t :defer t)
 (use-package clang-format :ensure t :defer t)
+(use-package structurizr-mode
+  :vc (:url "https://github.com/gilesp/structurizr-mode")
+  :mode "\\.dsl\\'")
 
 ;;; c-xrefactory, a clone of the stable branch of
 ;;; https://github.com/thoni56/c-xrefactory
