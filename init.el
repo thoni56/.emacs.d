@@ -25,7 +25,7 @@
 
 (use-package cov :ensure t :defer t)
 (use-package lsp-mode :ensure t :defer t)
-(use-package which-key :ensure t :defer t)
+(use-package which-key :defer t)          ; built in since Emacs 30
 (use-package magit :ensure t :defer t)
 (use-package flycheck :ensure t :defer t)
 (use-package adoc-mode :ensure t :defer t)
@@ -141,7 +141,7 @@
  '(package-selected-packages
    '(ansi clang-format clang-format+ commander cov dap-mode elquery epl f
           git lsp-mode lsp-ui magit php-mode realgud realgud-lldb
-          shut-up use-package which-key))
+          shut-up))
  '(safe-local-variable-values
    '((eval when (boundp 'todotxt-file)
            (setq todotxt-file
