@@ -24,7 +24,11 @@
   :config (exec-path-from-shell-initialize))
 
 (use-package cov :ensure t :defer t)
-(use-package lsp-mode :ensure t :defer t)
+(use-package lsp-mode :ensure t :defer t
+  :init (setq lsp-keymap-prefix "C-c l"))
+(use-package bison-mode :ensure t :defer t)
+;; lsp's own recommendation, it allocates a lot
+(setq gc-cons-threshold 100000000)
 (use-package which-key :config (which-key-mode))   ; built in since Emacs 30
 (use-package magit :ensure t :defer t)
 (use-package flycheck :ensure t :defer t
@@ -190,7 +194,8 @@
 (with-eval-after-load 'lsp-mode
   (progn
     (add-hook 'lsp-mode-hook #'lsp-enable-which-key-integration)
-    (define-key lsp-mode-map (kbd "C-c l") lsp-command-map)))
+    (define-key lsp-mode-map (kbd "C-c l f") 'lsp-execute-code-action)
+    (add-to-list 'lsp-language-id-configuration '(bison-mode . "yacc"))))
 
 ;;; Per machine, neither is in git: Customize writes to custom.el, and
 ;;; local.el holds this machine's own settings. local.el comes last, so
