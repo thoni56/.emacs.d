@@ -215,8 +215,11 @@
 
 ;; lsp-ui-doc's popup on mouse hover also tracks the mouse and clears the
 ;; echo area. Its hover child frame is also the likely reason macOS switched
-;; to another Space with Emacs full screen. M-x lsp-ui-doc-show still works.
+;; to another Space with Emacs full screen.
 (setq lsp-ui-doc-show-with-mouse nil)
+;; Show it instead when the cursor rests on a symbol. That doesn't track the mouse.
+(setq lsp-ui-doc-show-with-cursor t
+      lsp-ui-doc-delay 0.5)
 
 ;; dap-mode's mouse-hover tooltip makes every mouse movement in an lsp
 ;; buffer run a command, which clears the echo area, e.g. right after
