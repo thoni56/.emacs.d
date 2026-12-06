@@ -27,7 +27,9 @@
 (use-package lsp-mode :ensure t :defer t)
 (use-package which-key :config (which-key-mode))   ; built in since Emacs 30
 (use-package magit :ensure t :defer t)
-(use-package flycheck :ensure t :defer t)
+(use-package flycheck :ensure t :defer t
+  ;; Leave next-error (F9) to compilation
+  :init (setq flycheck-standard-error-navigation nil))
 (use-package adoc-mode :ensure t :defer t)
 (use-package cmake-mode :ensure t :defer t)
 (use-package clang-format :ensure t :defer t)
