@@ -197,6 +197,14 @@
     (define-key lsp-mode-map (kbd "C-c l f") 'lsp-execute-code-action)
     (add-to-list 'lsp-language-id-configuration '(bison-mode . "yacc"))))
 
+;; Server, so emacsclient can open files here (e.g. from Claude)
+(require 'server)
+;; WSL can leave /run/user/UID owned by root, so use /tmp/emacsUID then
+(unless (file-writable-p server-socket-dir)
+  (setq server-socket-dir (format "/tmp/emacs%d" (user-uid))))
+(unless (server-running-p)
+  (server-start))
+
 ;;; Per machine, neither is in git: Customize writes to custom.el, and
 ;;; local.el holds this machine's own settings. local.el comes last, so
 ;;; it can override anything above.
