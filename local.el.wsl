@@ -1,0 +1,11 @@
+;;; local.el --- WSL  -*- lexical-binding: t; -*-
+;; Copy to local.el on the WSL machine.
+(setq default-frame-alist '((width . 120) (height . 42)))
+(setq c-xref-save-files-and-update-tags-after-refactoring nil
+      c-xref-save-files-and-update-tags-before-refactoring nil
+      c-xref-server-startup-options
+      '("-info" "-log=/tmp/c-xref.log" "-commandlog=/tmp/c-xref-commands.log")
+      c-xref-symbol-selection-window-height 28
+      c-xref-symbol-selection-window-width 35
+      c-xref-window-minimal-size 4)
+(setq warning-suppress-log-types '((comp)))

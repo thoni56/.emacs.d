@@ -1,0 +1,3 @@
+;;; local.el --- Cygwin  -*- lexical-binding: t; -*-
+;; Copy to local.el on the Cygwin machine.
+(set-message-beep 'asterisk)
