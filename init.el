@@ -35,6 +35,7 @@
   ;; Leave next-error (F9) to compilation
   :init (setq flycheck-standard-error-navigation nil))
 (use-package adoc-mode :ensure t :defer t)
+(use-package markdown-mode :ensure t :defer t)
 (use-package cmake-mode :ensure t :defer t)
 (use-package clang-format :ensure t :bind ("C-c TAB" . clang-format-region))
 (use-package structurizr-mode
