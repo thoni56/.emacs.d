@@ -53,6 +53,10 @@
 (setq c-basic-offset 4)
 (setq c-tab-always-indent t)
 (setq-default indent-tabs-mode nil)
+(setq-default fill-column 88)
+(setq sgml-basic-offset 4
+      nxml-child-indent 4
+      org-enforce-todo-dependencies t)
 
 ;; Clean up whitespace on save, but only in program buffers
 (add-hook 'prog-mode-hook
