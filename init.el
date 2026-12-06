@@ -48,7 +48,10 @@
 (setq c-tab-always-indent t)
 (setq-default indent-tabs-mode nil)
 
-(add-hook 'before-save-hook 'whitespace-cleanup)
+;; Clean up whitespace on save, but only in program buffers
+(add-hook 'prog-mode-hook
+          (lambda ()
+            (add-hook 'before-save-hook 'whitespace-cleanup nil 'local)))
 
 ;; Compilation keys
 (global-set-key [f10] 'compile)
