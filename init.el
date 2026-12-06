@@ -54,7 +54,8 @@
 (global-set-key [f10] 'compile)
 (global-set-key [f9] 'next-error)
 (global-set-key [S-f9] 'previous-error)
-(setq compilation-scroll-output t)
+(setq compilation-scroll-output 'first-error
+      compilation-auto-jump-to-first-error t)
 
 (defun move-text-internal (arg)
    (cond
@@ -92,6 +93,8 @@
 
 
 (global-set-key [kp-delete] 'delete-char)
+(setq column-number-indicator-zero-based nil)
+(load-theme 'tango-dark t)
 (if (eq system-type 'darwin)
     (setq mac-option-modifier nil
       mac-command-modifier 'meta
@@ -127,52 +130,6 @@
 ;; Cov-mode
 (setq cov-coverage-mode t)
 
-(custom-set-variables
- ;; custom-set-variables was added by Custom.
- ;; If you edit it by hand, you could mess it up, so be careful.
- ;; Your init file should contain only one such instance.
- ;; If there is more than one, they won't work right.
- '(ansi-color-faces-vector
-   [default default default italic underline success warning error])
- '(column-number-indicator-zero-based nil)
- '(compilation-auto-jump-to-first-error t)
- '(compilation-scroll-output 'first-error)
- '(custom-enabled-themes '(tango-dark))
- '(package-selected-packages
-   '(ansi clang-format clang-format+ commander cov dap-mode elquery epl f
-          git lsp-mode lsp-ui magit php-mode realgud realgud-lldb
-          shut-up))
- '(safe-local-variable-values
-   '((eval when (boundp 'todotxt-file)
-           (setq todotxt-file
-                 (expand-file-name "todo.txt"
-                                   (dir-locals-find-file "."))))
-     (eval when (boundp 'todo-txt-done-file)
-           (setq todotxt-done-file
-                 (expand-file-name "done.txt"
-                                   (dir-locals-find-file "."))))
-     (eval when (boundp 'todo-txt-file)
-           (setq todotxt-file
-                 (expand-file-name "todo.txt"
-                                   (dir-locals-find-file "."))))
-     (eval when (boundp 'todo-txt-done-file)
-           (setq todotxt-done-file
-                 (expand-file-name "done.txt" __dir__)))
-     (eval when (boundp 'todo-txt-file)
-           (setq todotxt-file (expand-file-name "todo.txt" __dir__)))
-     (eval when (boundp 'todo-txt-done-file)
-           (setq todo-txt-done-file
-                 (expand-file-name "done.txt"
-                                   (projectile-project-root))))
-     (eval when (boundp 'todo-txt-file)
-           (setq todo-txt-file
-                 (expand-file-name "todo.txt"
-                                   (projectile-project-root))))
-     (org-todo-keyword-faces ("DOING" . "orange")
-                             ("REQUIRES" . "dark orange"))
-     (eval c-set-offset 'arglist-close '0) (c-default-style . "k&r")
-     (org-todo-keyword-faces ("DOING" . "orange")))))
-
 ;; Increase/Decrease font size for all buffers
 (global-set-key (kbd "C-+")
                 (lambda ()
@@ -185,14 +142,6 @@
                   (interactive)
                   (let ((h (face-attribute 'default :height)))
                     (set-face-attribute 'default nil :height (- h 10)))))
-
-
-(custom-set-faces
- ;; custom-set-faces was added by Custom.
- ;; If you edit it by hand, you could mess it up, so be careful.
- ;; Your init file should contain only one such instance.
- ;; If there is more than one, they won't work right.
- )
 
 ;; Make compile-buffer reset errors when a string is found
 ;; It's purpose is to be able to run change detection and execution
@@ -231,3 +180,10 @@
   (progn
     (add-hook 'lsp-mode-hook #'lsp-enable-which-key-integration)
     (define-key lsp-mode-map (kbd "C-c l") lsp-command-map)))
+
+;;; Per machine, neither is in git: Customize writes to custom.el, and
+;;; local.el holds this machine's own settings. local.el comes last, so
+;;; it can override anything above.
+(setq custom-file (expand-file-name "custom.el" user-emacs-directory))
+(load custom-file 'noerror)
+(load (expand-file-name "local.el" user-emacs-directory) 'noerror)
