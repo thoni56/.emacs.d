@@ -156,7 +156,11 @@
   (let ((inserted-string (buffer-substring-no-properties
                           compilation-filter-start (point))))
     (when (string-match-p "Starting..." inserted-string)
-      (compilation-forget-errors))))
+      (compilation-forget-errors)
+      ;; Follow the new run in every window that shows the buffer
+      (goto-char (point-max))
+      (dolist (win (get-buffer-window-list (current-buffer) nil t))
+        (set-window-point win (point))))))
 (add-hook 'compilation-filter-hook #'my/forget-compilation-errors)
 
 (defadvice compilation-forget-errors (after reset-num-errors-found activate)
