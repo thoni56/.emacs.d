@@ -32,7 +32,7 @@
   :init (setq flycheck-standard-error-navigation nil))
 (use-package adoc-mode :ensure t :defer t)
 (use-package cmake-mode :ensure t :defer t)
-(use-package clang-format :ensure t :defer t)
+(use-package clang-format :ensure t :bind ("C-c TAB" . clang-format-region))
 (use-package structurizr-mode
   :vc (:url "https://github.com/gilesp/structurizr-mode")
   :mode "\\.dsl\\'")
