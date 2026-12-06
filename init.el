@@ -213,6 +213,11 @@
     (setq-local compilation-num-warnings-found 0)
     (setq-local compilation-num-infos-found 0)))
 
+;; lsp-ui-doc's popup on mouse hover also tracks the mouse and clears the
+;; echo area. Its hover child frame is also the likely reason macOS switched
+;; to another Space with Emacs full screen. M-x lsp-ui-doc-show still works.
+(setq lsp-ui-doc-show-with-mouse nil)
+
 ;; dap-mode's mouse-hover tooltip makes every mouse movement in an lsp
 ;; buffer run a command, which clears the echo area, e.g. right after
 ;; a menu choice. Keep the other auto-configured debug windows.
