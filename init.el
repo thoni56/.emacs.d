@@ -25,7 +25,7 @@
 
 (use-package cov :ensure t :defer t)
 (use-package lsp-mode :ensure t :defer t)
-(use-package which-key :defer t)          ; built in since Emacs 30
+(use-package which-key :config (which-key-mode))   ; built in since Emacs 30
 (use-package magit :ensure t :defer t)
 (use-package flycheck :ensure t :defer t)
 (use-package adoc-mode :ensure t :defer t)
