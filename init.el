@@ -189,7 +189,33 @@
 (setq lsp-ui-doc-show-with-mouse nil)
 ;; Show it instead when the cursor rests on a symbol. That doesn't track the mouse.
 (setq lsp-ui-doc-show-with-cursor t
-      lsp-ui-doc-delay 0.5)
+      lsp-ui-doc-delay 0.5
+      lsp-ui-doc-position 'at-point)
+
+;; at-point puts the box flush against the symbol, starting at its left
+;; edge. Place it diagonally off the symbol's right end instead, with a gap
+;; of the same size both ways.
+;; This advises an internal lsp-ui function, which a new lsp-ui may change.
+(defvar my/lsp-ui-doc-gap-lines 1
+  "Gap between the lsp-ui-doc box and the symbol, in lines.
+The same distance is used horizontally.")
+(defun my/lsp-ui-doc-gap (orig frame width height start-x start-y)
+  "Place the box from ORIG diagonally off the symbol's right end.
+It stays above or below the symbol, as ORIG chose, and inside the frame."
+  (let* ((pos (funcall orig frame width height start-x start-y))
+         (bounds (or lsp-ui-doc--bounds (bounds-of-thing-at-point 'symbol)))
+         (start-xy (and bounds (posn-x-y (posn-at-point (car bounds)))))
+         (end-xy (and bounds (posn-x-y (posn-at-point (cdr bounds)))))
+         (gap (* my/lsp-ui-doc-gap-lines (frame-char-height))))
+    (if (not (and start-xy end-xy))
+        pos
+      (cons (max 0 (min (+ start-x (car end-xy) gap)
+                        (- (frame-outer-width) width)))
+            (if (< (cdr pos) (+ start-y (cdr start-xy)))   ; the box is above
+                (max 0 (- (cdr pos) gap))
+              (+ (cdr pos) gap))))))
+(with-eval-after-load 'lsp-ui-doc
+  (advice-add 'lsp-ui-doc--mv-at-point :around #'my/lsp-ui-doc-gap))
 
 (with-eval-after-load 'lsp-mode
   (progn
