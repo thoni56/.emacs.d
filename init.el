@@ -191,12 +191,6 @@
 (setq lsp-ui-doc-show-with-cursor t
       lsp-ui-doc-delay 0.5)
 
-;; dap-mode's mouse-hover tooltip makes every mouse movement in an lsp
-;; buffer run a command, which clears the echo area, e.g. right after
-;; a menu choice. Keep the other auto-configured debug windows.
-(setq dap-auto-configure-features
-      '(sessions locals breakpoints expressions controls))
-
 (with-eval-after-load 'lsp-mode
   (progn
     (add-hook 'lsp-mode-hook #'lsp-enable-which-key-integration)
