@@ -26,6 +26,7 @@
 (use-package cov :ensure t :defer t)
 (use-package lsp-mode :ensure t :defer t
   :init (setq lsp-keymap-prefix "C-c l"))
+(use-package lsp-ui :ensure t :defer t)     ; lsp-mode turns it on
 (use-package bison-mode :ensure t :defer t)
 ;; lsp's own recommendation, it allocates a lot
 (setq gc-cons-threshold 100000000)
